@@ -7,15 +7,15 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-      steps:
-        - uses: actions/checkout@v4
-        - name: Vérifier l’intention
-          run: |
+    steps:
+      uses: actions/checkout@v4
+       - name: Vérifier l’intention
+         run: |
             grep "Site Version 1" index.html
-        - name: Publier sur GitHub Pages
-          uses: actions/upload-pages-artifact@v3
-            with:
-              path: .
+       - name: Publier sur GitHub Pages
+         uses: actions/upload-pages-artifact@v3
+           with:
+             path: .
    publish:
      needs: deploy
        runs-on: ubuntu-latest
